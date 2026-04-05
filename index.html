@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Pop Store</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:cairo, sans-serif;}
+body{background:#0f172a;color:white;}
+
+header{
+    background:#020617;
+    padding:15px;
+    text-align:center;
+}
+
+header h1{
+    color:#facc15;
+    font-size:26px;
+}
+
+header p{
+    color:#94a3b8;
+}
+
+.container{
+    padding:20px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{transform:scale(1.05);}
+
+.price{
+    color:#22c55e;
+    font-size:22px;
+    margin:10px 0;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+    margin-top:5px;
+}
+
+input{
+    padding:10px;
+    margin-top:10px;
+    width:100%;
+    border-radius:10px;
+    border:none;
+    outline:none;
+}
+
+.orders{
+    background:#020617;
+    padding:15px;
+    margin-top:20px;
+}
+
+.order-item{
+    background:#1e293b;
+    margin:10px 0;
+    padding:10px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🔥 Ahmed Pop Store 🔥</h1>
+    <p>شحن شدات ببجي بسرعة وأمان</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+    <h2>60 UC</h2>
+    <div class="price">55 جنيه</div>
+    <input id="id1" placeholder="اكتب ID">
+    <button onclick="order('60 UC','id1')">اطلب الآن</button>
+</div>
+
+<div class="card">
+    <h2>325 UC</h2>
+    <div class="price">250 جنيه</div>
+    <input id="id2" placeholder="اكتب ID">
+    <button onclick="order('325 UC','id2')">اطلب الآن</button>
+</div>
+
+<div class="card">
+    <h2>660 UC</h2>
+    <div class="price">560 جنيه</div>
+    <input id="id3" placeholder="اكتب ID">
+    <button onclick="order('660 UC','id3')">اطلب الآن</button>
+</div>
+
+</div>
+
+<div class="orders">
+    <h3>📦 الطلبات</h3>
+    <div id="ordersList"></div>
+</div>
+
+<script>
+
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+function order(uc, inputId){
+    let playerId = document.getElementById(inputId).value.trim();
+
+    if(playerId === ""){
+        alert("اكتب ID الأول ❌");
+        return;
+    }
+
+    let newOrder = {
+        uc: uc,
+        id: playerId,
+        time: new Date().toLocaleString()
+    };
+
+    orders.push(newOrder);
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    renderOrders();
+
+    // فتح واتساب
+    let msg = encodeURIComponent("Ahmed Pop Store - عايز اشحن " + uc + " ID: " + playerId);
+    window.open("https://wa.me/201105318280?text=" + msg);
+}
+
+function copyID(id){
+    navigator.clipboard.writeText(id);
+    alert("تم نسخ الـ ID ✅");
+}
+
+function renderOrders(){
+    let list = document.getElementById("ordersList");
+    list.innerHTML = "";
+
+    orders.forEach(o=>{
+        list.innerHTML += `
+        <div class="order-item">
+            <p>💎 ${o.uc}</p>
+            <p>🆔 ${o.id}</p>
+            <p>⏰ ${o.time}</p>
+            <button onclick="copyID('${o.id}')">📋 نسخ ID</button>
+        </div>
+        `;
+    });
+}
+
+renderOrders();
+
+</script>
+
+</body>
+</html>
